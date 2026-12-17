@@ -10,13 +10,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Tracker {
+    private static int ticks;
     // "ник:id" -> время последнего оповещения
     private static final Map<String, Long> last = new HashMap<>();
 
     public static void tick(MinecraftClient mc) {
         Config c = BwAlert.CONFIG;
         if (!c.enabled || mc.world == null || mc.player == null) return;
-        if (mc.player.age % 5 != 0) return; // проверяем 4 раза в секунду
+        if (++ticks % 5 != 0) return;
 
         long now = System.currentTimeMillis();
         for (Object o : mc.world.playerEntities) {
